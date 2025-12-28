@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  tax: one
+  due_date: 2025-12-28
+  amount: 9.99
+  status: MyString
+  paid_at: 2025-12-28 16:54:38
+  notes: MyText
+  confirmation_number: MyString
+
+two:
+  tax: two
+  due_date: 2025-12-28
+  amount: 9.99
+  status: MyString
+  paid_at: 2025-12-28 16:54:38
+  notes: MyText
+  confirmation_number: MyString

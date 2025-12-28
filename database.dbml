@@ -1,0 +1,96 @@
+// Tax Tracker Database Schema
+// Use DBML (Database Markup Language)
+// Visualize at: https://dbdiagram.io/
+
+Project TaxTracker {
+  database_type: 'SQLite'
+  Note: 'Family tax management system with payment tracking and Google Calendar integration'
+}
+
+Table taxes {
+  id integer [pk, increment]
+  name varchar(255) [not null, unique, note: 'Tax name (e.g., "Car Registration", "Electricity Bill")']
+  description text [null, note: 'Additional details about the tax']
+  category varchar(50) [not null, note: 'Values: public_service, car, other']
+  period varchar(50) [not null, note: 'Values: monthly, bimonthly, annual, unique']
+  default_amount decimal(10,2) [not null, note: 'Expected/typical payment amount']
+  location varchar(255) [null, note: 'Where to pay (for calendar events and reference)']
+  reminder_days_before integer [not null, default: 7, note: 'Days before due date to set calendar reminder']
+  active boolean [not null, default: true, note: 'Whether this tax is still active']
+  created_at datetime [not null]
+  updated_at datetime [not null]
+  
+  indexes {
+    name [unique]
+    active
+    (category, active)
+  }
+  
+  Note: 'Tax definitions - represents the type/category of tax'
+}
+
+Table payments {
+  id integer [pk, increment]
+  tax_id integer [not null, ref: > taxes.id, note: 'Foreign key to taxes table']
+  due_date date [not null, note: 'When this payment is due']
+  amount decimal(10,2) [not null, note: 'Actual amount for this payment (can differ from default_amount)']
+  status varchar(50) [not null, default: 'pending', note: 'Values: pending, paid']
+  paid_at datetime [null, note: 'When payment was marked as paid (required when status is paid)']
+  notes text [null, note: 'Additional notes for this specific payment']
+  confirmation_number varchar(255) [null, note: 'Payment confirmation or reference number']
+  created_at datetime [not null]
+  updated_at datetime [not null]
+  
+  indexes {
+    tax_id
+    due_date
+    status
+    (tax_id, due_date) [unique, note: 'Prevent duplicate payments for same tax on same due date']
+    (status, due_date) [note: 'For finding pending/overdue payments efficiently']
+  }
+  
+  Note: 'Individual payment instances for each tax'
+}
+
+// Relationships
+Ref: payments.tax_id > taxes.id [delete: cascade, note: 'Each payment belongs to one tax; deleting a tax deletes all its payments']
+
+// Enums (for documentation - implemented in Rails as validations/enums)
+Enum category_enum {
+  public_service [note: 'Public utilities, water, electricity, gas, etc.']
+  car [note: 'Vehicle-related taxes and fees']
+  other [note: 'Other tax types']
+}
+
+Enum period_enum {
+  monthly [note: 'Paid every month']
+  bimonthly [note: 'Paid every 2 months']
+  annual [note: 'Paid once per year']
+  unique [note: 'One-time payment']
+}
+
+Enum status_enum {
+  pending [note: 'Payment not yet made']
+  paid [note: 'Payment completed']
+}
+
+// Example Queries (for reference)
+// 1. Get all overdue pending payments:
+//    SELECT * FROM payments WHERE status = 'pending' AND due_date < CURRENT_DATE
+//
+// 2. Get all upcoming payments for a tax:
+//    SELECT * FROM payments WHERE tax_id = ? AND status = 'pending' ORDER BY due_date
+//
+// 3. Get all active taxes with their next payment:
+//    SELECT t.*, MIN(p.due_date) as next_due_date 
+//    FROM taxes t 
+//    LEFT JOIN payments p ON t.id = p.tax_id AND p.status = 'pending'
+//    WHERE t.active = true
+//    GROUP BY t.id
+//
+// 4. Calculate total pending payments by category:
+//    SELECT t.category, SUM(p.amount) as total_pending
+//    FROM taxes t
+//    JOIN payments p ON t.id = p.tax_id
+//    WHERE p.status = 'pending'
+//    GROUP BY t.category
