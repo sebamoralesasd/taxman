@@ -3,17 +3,17 @@
 one:
   tax: one
   due_date: 2025-12-28
-  amount: 9.99
-  status: MyString
+  amount: 100.00
+  status: paid
   paid_at: 2025-12-28 16:54:38
-  notes: MyText
-  confirmation_number: MyString
+  notes: Test payment one
+  confirmation_number: CONF001
 
 two:
   tax: two
-  due_date: 2025-12-28
-  amount: 9.99
-  status: MyString
-  paid_at: 2025-12-28 16:54:38
-  notes: MyText
-  confirmation_number: MyString
+  due_date: 2026-01-15
+  amount: 200.00
+  status: pending
+  paid_at: 
+  notes: Test payment two
+  confirmation_number:

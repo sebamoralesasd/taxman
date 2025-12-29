@@ -1,21 +1,21 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  name: MyString
-  description: MyText
-  category: MyString
-  period: MyString
-  default_amount: 9.99
-  location: MyString
-  reminder_days_before: 1
-  active: false
+  name: Fixture Tax One
+  description: Test tax one
+  category: public_service
+  period: monthly
+  default_amount: 100.00
+  location: Test Location
+  reminder_days_before: 7
+  active: true
 
 two:
-  name: MyString
-  description: MyText
-  category: MyString
-  period: MyString
-  default_amount: 9.99
-  location: MyString
-  reminder_days_before: 1
-  active: false
+  name: Fixture Tax Two
+  description: Test tax two
+  category: car
+  period: bimonthly
+  default_amount: 200.00
+  location: Another Location
+  reminder_days_before: 5
+  active: true

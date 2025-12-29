@@ -1,2 +1,32 @@
-<h1>Taxes#index</h1>
-<p>Find me in app/views/taxes/index.html.erb</p>
+<h1>All Taxes</h1>
+
+<%= link_to "New Tax", new_tax_path %>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Category</th>
+      <th>Period</th>
+      <th>Default Amount</th>
+      <th>Pending Payments</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @taxes.each do |tax| %>
+      <tr>
+        <td><%= link_to tax.name, tax %></td>
+        <td><%= tax.category_display %></td>
+        <td><%= tax.period_display %></td>
+        <td><%= number_to_currency(tax.default_amount) %></td>
+        <td><%= tax.payments.pending.count %></td>
+        <td>
+          <%= link_to "View", tax %> |
+          <%= link_to "Edit", edit_tax_path(tax) %> |
+          <%= button_to "Delete", tax, method: :delete, data: { turbo_confirm: "Are you sure?" } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

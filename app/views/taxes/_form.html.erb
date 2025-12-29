@@ -1,0 +1,72 @@
+<%= form_with(model: tax) do |form| %>
+  <% if tax.errors.any? %>
+    <div class="errors">
+      <h2><%= pluralize(tax.errors.count, "error") %> prohibited this tax from being saved:</h2>
+      <ul>
+        <% tax.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :name %>
+    <%= form.text_field :name, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :description %>
+    <%= form.text_area :description, rows: 3 %>
+  </div>
+
+  <div>
+    <%= form.label :category %>
+    <%= form.select :category, options_for_select([["Public Service", "public_service"], ["Car", "car"], ["Other", "other"]], tax.category), { include_blank: "Select category" }, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :period %>
+    <%= form.select :period, options_for_select([["Monthly", "monthly"], ["Bimonthly", "bimonthly"], ["Annual", "annual"], ["Unique", "unique"]], tax.period), { include_blank: "Select period" }, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :default_amount %>
+    <%= form.number_field :default_amount, step: 0.01, min: 0, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :location %>
+    <%= form.text_field :location %>
+  </div>
+
+  <div>
+    <%= form.label :reminder_days_before %>
+    <%= form.number_field :reminder_days_before, min: 0, value: tax.reminder_days_before || 7 %>
+  </div>
+
+  <div>
+    <%= form.label :active %>
+    <%= form.check_box :active %>
+  </div>
+
+  <% if tax.new_record? %>
+    <fieldset>
+      <legend>First Payment (Optional)</legend>
+      <%= form.fields_for :payments do |payment_fields| %>
+        <div>
+          <%= payment_fields.label :due_date %>
+          <%= payment_fields.date_field :due_date %>
+        </div>
+        <div>
+          <%= payment_fields.label :amount %>
+          <%= payment_fields.number_field :amount, step: 0.01, min: 0, value: tax.default_amount %>
+        </div>
+      <% end %>
+    </fieldset>
+  <% end %>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

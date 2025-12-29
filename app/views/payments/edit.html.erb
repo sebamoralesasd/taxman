@@ -1,2 +1,5 @@
-<h1>Payments#edit</h1>
-<p>Find me in app/views/payments/edit.html.erb</p>
+<h1>Edit Payment</h1>
+
+<%= render "form", tax: @tax, payment: @payment %>
+
+<%= link_to "Back to Tax", @tax %>

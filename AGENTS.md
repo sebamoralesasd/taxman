@@ -30,11 +30,12 @@ bin/rails server       # Rails server only
 
 ### Testing
 ```bash
-bin/rails test                    # Run all unit/integration tests
-bin/rails test:system             # Run system tests (Capybara/Selenium)
-bin/rails test test/models/user_test.rb  # Run single test file
-bin/rails test test/models/user_test.rb:12 # Run single test at line 12
-env RAILS_ENV=test bin/rails db:seed:replant # Test database seeding
+bin/rails test                         # Run all unit/integration tests
+bin/rails test:system                  # Run system tests (Capybara/Selenium)
+bin/rails test test/models/payment_test.rb     # Run single test file
+bin/rails test test/models/payment_test.rb:12  # Run single test at line 12
+bin/rails test:all                     # Run all tests (unit + system)
+env RAILS_ENV=test bin/rails db:seed:replant  # Test database seeding
 ```
 
 ### Linting and Code Quality
@@ -124,10 +125,32 @@ bin/rails console --sandbox # Console with automatic rollback
 
 #### Models
 - Inherit from `ApplicationRecord`
-- Place validations before associations
-- Place associations before scopes
-- Place callbacks before custom methods
-- Order: concerns, constants, attributes, validations, associations, scopes, callbacks, class methods, instance methods
+- Organize sections with comments: `# Associations`, `# Validations`, `# Scopes`, `# Instance Methods`
+- Order: associations, nested attributes, validations, scopes, callbacks, class methods, instance methods, private methods
+- Example structure:
+  ```ruby
+  class Payment < ApplicationRecord
+    # Associations
+    belongs_to :tax
+    
+    # Validations
+    validates :amount, presence: true
+    
+    # Scopes
+    scope :pending, -> { where(status: "pending") }
+    
+    # Instance Methods
+    def overdue?
+      # ...
+    end
+    
+    private
+    
+    def custom_validation
+      # ...
+    end
+  end
+  ```
 
 #### Controllers
 - Inherit from `ApplicationController`

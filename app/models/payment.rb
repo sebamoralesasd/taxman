@@ -3,7 +3,6 @@ class Payment < ApplicationRecord
   belongs_to :tax
 
   # Validations
-  validates :tax_id, presence: true
   validates :due_date, presence: true, uniqueness: { scope: :tax_id }
   validates :amount, presence: true, numericality: { greater_than: 0 }
   validates :status, presence: true, inclusion: { in: %w[pending paid] }

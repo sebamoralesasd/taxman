@@ -1,2 +1,57 @@
-<h1>Taxes#show</h1>
-<p>Find me in app/views/taxes/show.html.erb</p>
+<h1><%= @tax.name %></h1>
+
+<div class="tax-details">
+  <p><strong>Category:</strong> <%= @tax.category_display %></p>
+  <p><strong>Period:</strong> <%= @tax.period_display %></p>
+  <p><strong>Default Amount:</strong> <%= number_to_currency(@tax.default_amount) %></p>
+  <% if @tax.location.present? %>
+    <p><strong>Location:</strong> <%= @tax.location %></p>
+  <% end %>
+  <% if @tax.description.present? %>
+    <p><strong>Description:</strong> <%= @tax.description %></p>
+  <% end %>
+  <p><strong>Reminder:</strong> <%= @tax.reminder_days_before %> days before due date</p>
+  <p><strong>Active:</strong> <%= @tax.active? ? "Yes" : "No" %></p>
+</div>
+
+<div>
+  <%= link_to "Edit Tax", edit_tax_path(@tax) %> |
+  <%= button_to "Delete Tax", @tax, method: :delete, data: { turbo_confirm: "Are you sure?" } %> |
+  <%= link_to "Back to Taxes", taxes_path %>
+</div>
+
+<h2>Payments</h2>
+
+<div>
+  <%= link_to "New Payment", new_tax_payment_path(@tax) %>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Due Date</th>
+      <th>Amount</th>
+      <th>Status</th>
+      <th>Paid At</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @payments.each do |payment| %>
+      <tr class="<%= 'overdue' if payment.overdue? %>">
+        <td><%= payment.due_date %></td>
+        <td><%= number_to_currency(payment.amount) %></td>
+        <td><span class="status-<%= payment.status %>"><%= payment.status %></span></td>
+        <td><%= payment.paid_at %></td>
+        <td>
+          <% if payment.status == "pending" %>
+            <%= button_to "Mark Paid", mark_paid_tax_payment_path(@tax, payment), method: :patch %>
+          <% end %>
+          <%= link_to "Calendar", calendar_event_tax_payment_path(@tax, payment) %> |
+          <%= link_to "Edit", edit_tax_payment_path(@tax, payment) %> |
+          <%= button_to "Delete", tax_payment_path(@tax, payment), method: :delete, data: { turbo_confirm: "Are you sure?" } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

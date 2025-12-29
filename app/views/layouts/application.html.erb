@@ -24,6 +24,25 @@
   </head>
 
   <body>
-    <%= yield %>
+    <header>
+      <nav>
+        <h1>Tax Tracker</h1>
+        <div>
+          <%= link_to "All Taxes", taxes_path %>
+          <%= link_to "New Tax", new_tax_path %>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <% if notice %>
+        <p class="notice"><%= notice %></p>
+      <% end %>
+      <% if alert %>
+        <p class="alert"><%= alert %></p>
+      <% end %>
+
+      <%= yield %>
+    </main>
   </body>
 </html>

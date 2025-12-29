@@ -1,0 +1,46 @@
+<%= form_with(model: [tax, payment]) do |form| %>
+  <% if payment.errors.any? %>
+    <div class="errors">
+      <h2><%= pluralize(payment.errors.count, "error") %> prohibited this payment from being saved:</h2>
+      <ul>
+        <% payment.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :due_date %>
+    <%= form.date_field :due_date, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :amount %>
+    <%= form.number_field :amount, step: 0.01, min: 0, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :status %>
+    <%= form.select :status, options_for_select([["Pending", "pending"], ["Paid", "paid"]], payment.status), {}, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :paid_at, "Paid At (only required when status is paid)" %>
+    <%= form.datetime_field :paid_at %>
+  </div>
+
+  <div>
+    <%= form.label :notes %>
+    <%= form.text_area :notes, rows: 3 %>
+  </div>
+
+  <div>
+    <%= form.label :confirmation_number %>
+    <%= form.text_field :confirmation_number %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>
