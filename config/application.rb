@@ -26,5 +26,9 @@ module Orga
     # Set timezone to Buenos Aires (GMT-3) for Tax Tracker
     config.time_zone = "Buenos Aires"
     config.active_record.default_timezone = :local
+
+    # Set Spanish as default locale
+    config.i18n.default_locale = :es
+    config.i18n.available_locales = [ :es, :en ]
   end
 end

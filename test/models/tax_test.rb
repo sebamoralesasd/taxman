@@ -179,12 +179,12 @@ class TaxTest < ActiveSupport::TestCase
 
   test "category_display should convert category to readable format" do
     tax = Tax.new(name: "Test", category: "public_service", period: "monthly", default_amount: 100.00)
-    assert_equal "Public Service", tax.category_display
+    assert_equal I18n.t("enums.tax.category.public_service"), tax.category_display
   end
 
   test "period_display should convert period to readable format" do
     tax = Tax.new(name: "Test", category: "car", period: "monthly", default_amount: 100.00)
-    assert_equal "Monthly", tax.period_display
+    assert_equal I18n.t("enums.tax.period.monthly"), tax.period_display
   end
 
   # Scope Tests

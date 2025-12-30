@@ -1,7 +1,7 @@
 <%= form_with(model: [tax, payment]) do |form| %>
   <% if payment.errors.any? %>
     <div class="errors">
-      <h2><%= pluralize(payment.errors.count, "error") %> prohibited this payment from being saved:</h2>
+      <h2><%= t('payments.form.error_header', count: payment.errors.count) %></h2>
       <ul>
         <% payment.errors.each do |error| %>
           <li><%= error.full_message %></li>
@@ -22,11 +22,14 @@
 
   <div>
     <%= form.label :status %>
-    <%= form.select :status, options_for_select([["Pending", "pending"], ["Paid", "paid"]], payment.status), {}, required: true %>
+    <%= form.select :status, options_for_select([
+      [t('enums.payment.status.pending'), 'pending'],
+      [t('enums.payment.status.paid'), 'paid']
+    ], payment.status), {}, required: true %>
   </div>
 
   <div>
-    <%= form.label :paid_at, "Paid At (only required when status is paid)" %>
+    <%= form.label :paid_at, t('payments.form.paid_at_help') %>
     <%= form.datetime_field :paid_at %>
   </div>
 

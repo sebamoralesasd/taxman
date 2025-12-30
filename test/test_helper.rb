@@ -10,5 +10,10 @@ class ActiveSupport::TestCase
   # This prevents fixture data from interfering with test assertions
   # fixtures :all
 
+  # Use English locale for tests to keep test assertions in English
+  setup do
+    I18n.locale = :en
+  end
+
   # Add more helper methods to be used by all tests here...
 end

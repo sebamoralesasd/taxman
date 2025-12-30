@@ -1,55 +1,55 @@
 <h1><%= @tax.name %></h1>
 
 <div class="tax-details">
-  <p><strong>Category:</strong> <%= @tax.category_display %></p>
-  <p><strong>Period:</strong> <%= @tax.period_display %></p>
-  <p><strong>Default Amount:</strong> <%= number_to_currency(@tax.default_amount) %></p>
+  <p><strong><%= t('taxes.show.category') %>:</strong> <%= @tax.category_display %></p>
+  <p><strong><%= t('taxes.show.period') %>:</strong> <%= @tax.period_display %></p>
+  <p><strong><%= t('taxes.show.default_amount') %>:</strong> <%= number_to_currency(@tax.default_amount) %></p>
   <% if @tax.location.present? %>
-    <p><strong>Location:</strong> <%= @tax.location %></p>
+    <p><strong><%= t('taxes.show.location') %>:</strong> <%= @tax.location %></p>
   <% end %>
   <% if @tax.description.present? %>
-    <p><strong>Description:</strong> <%= @tax.description %></p>
+    <p><strong><%= t('taxes.show.description') %>:</strong> <%= @tax.description %></p>
   <% end %>
-  <p><strong>Reminder:</strong> <%= @tax.reminder_days_before %> days before due date</p>
-  <p><strong>Active:</strong> <%= @tax.active? ? "Yes" : "No" %></p>
+  <p><strong><%= t('taxes.show.reminder') %>:</strong> <%= @tax.reminder_days_before %> <%= t('taxes.show.reminder_text') %></p>
+  <p><strong><%= t('taxes.show.active') %>:</strong> <%= @tax.active? ? t('common.yes') : t('common.no') %></p>
 </div>
 
 <div>
-  <%= link_to "Edit Tax", edit_tax_path(@tax) %> |
-  <%= button_to "Delete Tax", @tax, method: :delete, data: { turbo_confirm: "Are you sure?" } %> |
-  <%= link_to "Back to Taxes", taxes_path %>
+  <%= link_to t('taxes.show.edit_tax'), edit_tax_path(@tax) %> |
+  <%= button_to t('taxes.show.delete_tax'), @tax, method: :delete, data: { turbo_confirm: t('common.are_you_sure') } %> |
+  <%= link_to t('taxes.show.back_to_taxes'), taxes_path %>
 </div>
 
-<h2>Payments</h2>
+<h2><%= t('taxes.show.payments_title') %></h2>
 
 <div>
-  <%= link_to "New Payment", new_tax_payment_path(@tax) %>
+  <%= link_to t('taxes.show.new_payment'), new_tax_payment_path(@tax) %>
 </div>
 
 <table>
   <thead>
     <tr>
-      <th>Due Date</th>
-      <th>Amount</th>
-      <th>Status</th>
-      <th>Paid At</th>
-      <th>Actions</th>
+      <th><%= t('payments.index.headers.due_date') %></th>
+      <th><%= t('payments.index.headers.amount') %></th>
+      <th><%= t('payments.index.headers.status') %></th>
+      <th><%= t('payments.index.headers.paid_at') %></th>
+      <th><%= t('payments.index.headers.actions') %></th>
     </tr>
   </thead>
   <tbody>
     <% @payments.each do |payment| %>
       <tr class="<%= 'overdue' if payment.overdue? %>">
-        <td><%= payment.due_date %></td>
+        <td><%= l(payment.due_date) %></td>
         <td><%= number_to_currency(payment.amount) %></td>
-        <td><span class="status-<%= payment.status %>"><%= payment.status %></span></td>
-        <td><%= payment.paid_at %></td>
+        <td><span class="status-<%= payment.status %>"><%= t("enums.payment.status.#{payment.status}") %></span></td>
+        <td><%= payment.paid_at ? l(payment.paid_at) : '' %></td>
         <td>
           <% if payment.status == "pending" %>
-            <%= button_to "Mark Paid", mark_paid_tax_payment_path(@tax, payment), method: :patch %>
+            <%= button_to t('actions.mark_paid'), mark_paid_tax_payment_path(@tax, payment), method: :patch %>
           <% end %>
-          <%= link_to "Calendar", calendar_event_tax_payment_path(@tax, payment) %> |
-          <%= link_to "Edit", edit_tax_payment_path(@tax, payment) %> |
-          <%= button_to "Delete", tax_payment_path(@tax, payment), method: :delete, data: { turbo_confirm: "Are you sure?" } %>
+          <%= link_to t('actions.calendar'), calendar_event_tax_payment_path(@tax, payment) %> |
+          <%= link_to t('actions.edit'), edit_tax_payment_path(@tax, payment) %> |
+          <%= button_to t('actions.delete'), tax_payment_path(@tax, payment), method: :delete, data: { turbo_confirm: t('common.are_you_sure') } %>
         </td>
       </tr>
     <% end %>

@@ -1,5 +1,5 @@
-<h1>Edit Payment</h1>
+<h1><%= t('payments.edit.title') %></h1>
 
 <%= render "form", tax: @tax, payment: @payment %>
 
-<%= link_to "Back to Tax", @tax %>
+<%= link_to t('common.back'), @tax %>

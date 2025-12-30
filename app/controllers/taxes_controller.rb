@@ -22,7 +22,7 @@ class TaxesController < ApplicationController
     @tax = Tax.new(tax_params)
 
     if @tax.save
-      redirect_to @tax, notice: "Tax was successfully created."
+      redirect_to @tax, notice: t("taxes.created")
     else
       render :new, status: :unprocessable_entity
     end
@@ -35,7 +35,7 @@ class TaxesController < ApplicationController
   # PATCH/PUT /taxes/:id
   def update
     if @tax.update(tax_params)
-      redirect_to @tax, notice: "Tax was successfully updated."
+      redirect_to @tax, notice: t("taxes.updated")
     else
       render :edit, status: :unprocessable_entity
     end
@@ -46,13 +46,13 @@ class TaxesController < ApplicationController
     if @tax.payments.paid.any?
       if params[:confirm] == "true"
         @tax.destroy
-        redirect_to taxes_path, notice: "Tax and all payments were deleted."
+        redirect_to taxes_path, notice: t("taxes.destroyed_with_payments")
       else
-        redirect_to @tax, alert: "This tax has #{@tax.payments.paid.count} paid payment(s). Are you sure you want to delete it? Add ?confirm=true to the URL to confirm.", status: :see_other
+        redirect_to @tax, alert: t("taxes.has_paid_payments", count: @tax.payments.paid.count), status: :see_other
       end
     else
       @tax.destroy
-      redirect_to taxes_path, notice: "Tax was successfully deleted."
+      redirect_to taxes_path, notice: t("taxes.destroyed")
     end
   end
 

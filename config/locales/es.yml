@@ -1,0 +1,217 @@
+es:
+  # Application name
+  app:
+    name: "Gestor de Impuestos"
+
+  # Common translations
+  common:
+    yes: "Sí"
+    no: "No"
+    back: "Volver"
+    are_you_sure: "¿Estás seguro?"
+
+  # Navigation
+  navigation:
+    all_taxes: "Todos los Impuestos"
+    new_tax: "Nuevo Impuesto"
+
+  # Actions
+  actions:
+    view: "Ver"
+    edit: "Editar"
+    delete: "Eliminar"
+    save: "Guardar"
+    create: "Crear"
+    update: "Actualizar"
+    cancel: "Cancelar"
+    mark_paid: "Marcar como Pagado"
+    calendar: "Calendario"
+
+  # Taxes
+  taxes:
+    index:
+      title: "Todos los Impuestos"
+      new_tax: "Nuevo Impuesto"
+      headers:
+        name: "Nombre"
+        category: "Categoría"
+        period: "Período"
+        default_amount: "Monto Predeterminado"
+        pending_payments: "Pagos Pendientes"
+        actions: "Acciones"
+    show:
+      category: "Categoría"
+      period: "Período"
+      default_amount: "Monto Predeterminado"
+      location: "Ubicación"
+      description: "Descripción"
+      reminder: "Recordatorio"
+      active: "Activo"
+      edit_tax: "Editar Impuesto"
+      delete_tax: "Eliminar Impuesto"
+      back_to_taxes: "Volver a Impuestos"
+      payments_title: "Pagos"
+      new_payment: "Nuevo Pago"
+      reminder_text: "días antes del vencimiento"
+    new:
+      title: "Nuevo Impuesto"
+    edit:
+      title: "Editar Impuesto"
+    form:
+      first_payment: "Primer Pago (Opcional)"
+      error_header:
+        one: "1 error impidió guardar este impuesto:"
+        other: "%{count} errores impidieron guardar este impuesto:"
+    created: "El impuesto fue creado exitosamente."
+    updated: "El impuesto fue actualizado exitosamente."
+    destroyed: "El impuesto fue eliminado exitosamente."
+    destroyed_with_payments: "El impuesto y todos los pagos fueron eliminados."
+    has_paid_payments: "Este impuesto tiene %{count} pago(s) pagado(s). ¿Estás seguro de que deseas eliminarlo? Agrega ?confirm=true a la URL para confirmar."
+
+  # Payments
+  payments:
+    index:
+      headers:
+        due_date: "Fecha de Vencimiento"
+        amount: "Monto"
+        status: "Estado"
+        paid_at: "Pagado el"
+        actions: "Acciones"
+    new:
+      title: "Nuevo Pago para %{tax_name}"
+    edit:
+      title: "Editar Pago"
+    form:
+      paid_at_help: "Pagado el (solo requerido cuando el estado es pagado)"
+      error_header:
+        one: "1 error impidió guardar este pago:"
+        other: "%{count} errores impidieron guardar este pago:"
+    created: "El pago fue creado exitosamente."
+    updated: "El pago fue actualizado exitosamente."
+    destroyed: "El pago fue eliminado exitosamente."
+    marked_paid: "El pago fue marcado como pagado."
+    mark_paid_failed: "No se pudo marcar el pago como pagado."
+    cannot_generate_next: "No se puede generar el siguiente pago para este impuesto."
+    next_generated: "El siguiente pago fue generado exitosamente."
+    generate_failed: "Error al generar el pago: %{errors}"
+
+  # Model attribute names
+  activerecord:
+    models:
+      tax:
+        one: "Impuesto"
+        other: "Impuestos"
+      payment:
+        one: "Pago"
+        other: "Pagos"
+    attributes:
+      tax:
+        name: "Nombre"
+        description: "Descripción"
+        category: "Categoría"
+        period: "Período"
+        default_amount: "Monto Predeterminado"
+        location: "Ubicación"
+        reminder_days_before: "Días de Recordatorio"
+        active: "Activo"
+      payment:
+        due_date: "Fecha de Vencimiento"
+        amount: "Monto"
+        status: "Estado"
+        paid_at: "Pagado el"
+        notes: "Notas"
+        confirmation_number: "Número de Confirmación"
+    errors:
+      models:
+        tax:
+          attributes:
+            name:
+              blank: "no puede estar en blanco"
+              taken: "ya está en uso"
+            category:
+              blank: "no puede estar en blanco"
+              inclusion: "no está incluido en la lista"
+            period:
+              blank: "no puede estar en blanco"
+              inclusion: "no está incluido en la lista"
+            default_amount:
+              blank: "no puede estar en blanco"
+              greater_than: "debe ser mayor que 0"
+        payment:
+          attributes:
+            due_date:
+              blank: "no puede estar en blanco"
+              taken: "ya existe para este impuesto"
+            amount:
+              blank: "no puede estar en blanco"
+              greater_than: "debe ser mayor que 0"
+            status:
+              blank: "no puede estar en blanco"
+              inclusion: "no está incluido en la lista"
+            paid_at:
+              blank: "debe estar presente cuando el estado es pagado"
+
+  # Enum translations
+  enums:
+    tax:
+      category:
+        public_service: "Servicio Público"
+        car: "Automóvil"
+        other: "Otro"
+      period:
+        monthly: "Mensual"
+        bimonthly: "Bimestral"
+        annual: "Anual"
+        unique: "Único"
+    payment:
+      status:
+        pending: "Pendiente"
+        paid: "Pagado"
+
+  # Form helpers
+  helpers:
+    select:
+      prompt: "Selecciona una opción"
+    submit:
+      create: "Crear %{model}"
+      update: "Actualizar %{model}"
+      submit: "Guardar %{model}"
+      tax:
+        create: "Crear Impuesto"
+        update: "Actualizar Impuesto"
+      payment:
+        create: "Crear Pago"
+        update: "Actualizar Pago"
+
+  # Date and time formats
+  date:
+    formats:
+      default: "%d/%m/%Y"
+      short: "%d/%m"
+      long: "%d de %B de %Y"
+    day_names: [Domingo, Lunes, Martes, Miércoles, Jueves, Viernes, Sábado]
+    abbr_day_names: [Dom, Lun, Mar, Mié, Jue, Vie, Sáb]
+    month_names: [~, Enero, Febrero, Marzo, Abril, Mayo, Junio, Julio, Agosto, Septiembre, Octubre, Noviembre, Diciembre]
+    abbr_month_names: [~, Ene, Feb, Mar, Abr, May, Jun, Jul, Ago, Sep, Oct, Nov, Dic]
+
+  time:
+    formats:
+      default: "%d/%m/%Y %H:%M"
+      short: "%d/%m %H:%M"
+      long: "%d de %B de %Y a las %H:%M"
+    am: "am"
+    pm: "pm"
+
+  # Number formats (Argentine style: $20.000)
+  number:
+    format:
+      separator: ","
+      delimiter: "."
+      precision: 2
+    currency:
+      format:
+        format: "$%n"
+        unit: "$"
+        separator: ","
+        delimiter: "."
+        precision: 2

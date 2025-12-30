@@ -26,10 +26,10 @@
   <body>
     <header>
       <nav>
-        <h1>Tax Tracker</h1>
+        <h1><%= t('app.name') %></h1>
         <div>
-          <%= link_to "All Taxes", taxes_path %>
-          <%= link_to "New Tax", new_tax_path %>
+          <%= link_to t('navigation.all_taxes'), taxes_path %>
+          <%= link_to t('navigation.new_tax'), new_tax_path %>
         </div>
       </nav>
     </header>

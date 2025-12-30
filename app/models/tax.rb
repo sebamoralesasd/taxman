@@ -54,11 +54,11 @@ class Tax < ApplicationRecord
 
   # Category display name
   def category_display
-    category.titleize.gsub("_", " ")
+    I18n.t("enums.tax.category.#{category}")
   end
 
   # Period display name
   def period_display
-    period.titleize
+    I18n.t("enums.tax.period.#{period}")
   end
 end

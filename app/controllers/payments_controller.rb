@@ -15,7 +15,7 @@ class PaymentsController < ApplicationController
     @payment = @tax.payments.build(payment_params)
 
     if @payment.save
-      redirect_to @tax, notice: "Payment was successfully created."
+      redirect_to @tax, notice: t("payments.created")
     else
       render :new, status: :unprocessable_entity
     end
@@ -28,7 +28,7 @@ class PaymentsController < ApplicationController
   # PATCH/PUT /taxes/:tax_id/payments/:id
   def update
     if @payment.update(payment_params)
-      redirect_to @tax, notice: "Payment was successfully updated."
+      redirect_to @tax, notice: t("payments.updated")
     else
       render :edit, status: :unprocessable_entity
     end
@@ -37,15 +37,15 @@ class PaymentsController < ApplicationController
   # DELETE /taxes/:tax_id/payments/:id
   def destroy
     @payment.destroy
-    redirect_to @tax, notice: "Payment was successfully deleted."
+    redirect_to @tax, notice: t("payments.destroyed")
   end
 
   # PATCH /taxes/:tax_id/payments/:id/mark_paid
   def mark_paid
     if @payment.mark_as_paid!
-      redirect_to @tax, notice: "Payment marked as paid."
+      redirect_to @tax, notice: t("payments.marked_paid")
     else
-      redirect_to @tax, alert: "Failed to mark payment as paid."
+      redirect_to @tax, alert: t("payments.mark_paid_failed")
     end
   end
 
@@ -54,7 +54,7 @@ class PaymentsController < ApplicationController
     next_due_date = @tax.next_due_date
 
     if next_due_date.nil?
-      redirect_to @tax, alert: "Cannot generate next payment for this tax."
+      redirect_to @tax, alert: t("payments.cannot_generate_next")
       return
     end
 
@@ -65,9 +65,9 @@ class PaymentsController < ApplicationController
     )
 
     if @payment.save
-      redirect_to @tax, notice: "Next payment was successfully generated."
+      redirect_to @tax, notice: t("payments.next_generated")
     else
-      redirect_to @tax, alert: "Failed to generate payment: #{@payment.errors.full_messages.join(", ")}"
+      redirect_to @tax, alert: t("payments.generate_failed", errors: @payment.errors.full_messages.join(", "))
     end
   end
 

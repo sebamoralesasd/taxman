@@ -1,5 +1,5 @@
-<h1>New Payment for <%= @tax.name %></h1>
+<h1><%= t('payments.new.title', tax_name: @tax.name) %></h1>
 
 <%= render "form", tax: @tax, payment: @payment %>
 
-<%= link_to "Back to Tax", @tax %>
+<%= link_to t('common.back'), @tax %>

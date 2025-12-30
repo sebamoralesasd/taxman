@@ -1,16 +1,16 @@
-<h1>All Taxes</h1>
+<h1><%= t('taxes.index.title') %></h1>
 
-<%= link_to "New Tax", new_tax_path %>
+<%= link_to t('taxes.index.new_tax'), new_tax_path %>
 
 <table>
   <thead>
     <tr>
-      <th>Name</th>
-      <th>Category</th>
-      <th>Period</th>
-      <th>Default Amount</th>
-      <th>Pending Payments</th>
-      <th>Actions</th>
+      <th><%= t('taxes.index.headers.name') %></th>
+      <th><%= t('taxes.index.headers.category') %></th>
+      <th><%= t('taxes.index.headers.period') %></th>
+      <th><%= t('taxes.index.headers.default_amount') %></th>
+      <th><%= t('taxes.index.headers.pending_payments') %></th>
+      <th><%= t('taxes.index.headers.actions') %></th>
     </tr>
   </thead>
   <tbody>
@@ -22,9 +22,9 @@
         <td><%= number_to_currency(tax.default_amount) %></td>
         <td><%= tax.payments.pending.count %></td>
         <td>
-          <%= link_to "View", tax %> |
-          <%= link_to "Edit", edit_tax_path(tax) %> |
-          <%= button_to "Delete", tax, method: :delete, data: { turbo_confirm: "Are you sure?" } %>
+          <%= link_to t('actions.view'), tax %> |
+          <%= link_to t('actions.edit'), edit_tax_path(tax) %> |
+          <%= button_to t('actions.delete'), tax, method: :delete, data: { turbo_confirm: t('common.are_you_sure') } %>
         </td>
       </tr>
     <% end %>

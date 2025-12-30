@@ -1,7 +1,7 @@
 <%= form_with(model: tax) do |form| %>
   <% if tax.errors.any? %>
     <div class="errors">
-      <h2><%= pluralize(tax.errors.count, "error") %> prohibited this tax from being saved:</h2>
+      <h2><%= t('taxes.form.error_header', count: tax.errors.count) %></h2>
       <ul>
         <% tax.errors.each do |error| %>
           <li><%= error.full_message %></li>
@@ -22,12 +22,21 @@
 
   <div>
     <%= form.label :category %>
-    <%= form.select :category, options_for_select([["Public Service", "public_service"], ["Car", "car"], ["Other", "other"]], tax.category), { include_blank: "Select category" }, required: true %>
+    <%= form.select :category, options_for_select([
+      [t('enums.tax.category.public_service'), 'public_service'],
+      [t('enums.tax.category.car'), 'car'],
+      [t('enums.tax.category.other'), 'other']
+    ], tax.category), { prompt: t('helpers.select.prompt') }, required: true %>
   </div>
 
   <div>
     <%= form.label :period %>
-    <%= form.select :period, options_for_select([["Monthly", "monthly"], ["Bimonthly", "bimonthly"], ["Annual", "annual"], ["Unique", "unique"]], tax.period), { include_blank: "Select period" }, required: true %>
+    <%= form.select :period, options_for_select([
+      [t('enums.tax.period.monthly'), 'monthly'],
+      [t('enums.tax.period.bimonthly'), 'bimonthly'],
+      [t('enums.tax.period.annual'), 'annual'],
+      [t('enums.tax.period.unique'), 'unique']
+    ], tax.period), { prompt: t('helpers.select.prompt') }, required: true %>
   </div>
 
   <div>
@@ -52,7 +61,7 @@
 
   <% if tax.new_record? %>
     <fieldset>
-      <legend>First Payment (Optional)</legend>
+      <legend><%= t('taxes.form.first_payment') %></legend>
       <%= form.fields_for :payments do |payment_fields| %>
         <div>
           <%= payment_fields.label :due_date %>
