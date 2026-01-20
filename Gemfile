@@ -68,6 +68,6 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "solargraph", "~> 0.57.0"
+gem "solargraph", "~> 0.58.2"
 
 gem "rubocop", "~> 1.82"
