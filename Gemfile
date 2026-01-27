@@ -70,4 +70,4 @@ end
 
 gem "solargraph", "~> 0.57.0"
 
-gem "rubocop", "~> 1.82"
+gem "rubocop", "~> 1.84"
